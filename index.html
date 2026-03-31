@@ -18,10 +18,9 @@
       --bg:        #f4faf9;
       --white:     #ffffff;
       --error:     #c0392b;
+      --warning:   #e67e22;
       --success:   #0a7c6e;
     }
-
-    html { scroll-behavior: smooth; }
 
     body {
       font-family: 'DM Sans', sans-serif;
@@ -51,14 +50,12 @@
       to   { opacity: 1; transform: translateY(0); }
     }
 
-    /* ── HEADER ── */
     .header {
       background: linear-gradient(135deg, var(--teal) 0%, var(--teal-mid) 100%);
       padding: 2.4rem 2.4rem 2rem;
       position: relative;
       overflow: hidden;
     }
-
     .header::before {
       content: '';
       position: absolute;
@@ -66,14 +63,6 @@
       width: 140px; height: 140px;
       border-radius: 50%;
       background: rgba(255,255,255,0.07);
-    }
-    .header::after {
-      content: '';
-      position: absolute;
-      right: 30px; bottom: -50px;
-      width: 100px; height: 100px;
-      border-radius: 50%;
-      background: rgba(255,255,255,0.05);
     }
 
     .clinic-badge {
@@ -88,15 +77,12 @@
       font-weight: 500;
       color: rgba(255,255,255,0.9);
       margin-bottom: 1rem;
-      letter-spacing: 0.03em;
     }
-
     .clinic-badge::before {
       content: '';
       width: 6px; height: 6px;
       background: #6ef5c4;
       border-radius: 50%;
-      display: inline-block;
     }
 
     .header h1 {
@@ -106,94 +92,49 @@
       line-height: 1.2;
       margin-bottom: 0.4rem;
     }
+    .header p { color: rgba(255,255,255,0.75); font-size: 0.875rem; }
 
-    .header p {
-      color: rgba(255,255,255,0.75);
-      font-size: 0.875rem;
-      font-weight: 300;
-    }
-
-    /* ── STEPS BAR ── */
+    /* STEPS */
     .steps {
       display: flex;
       align-items: center;
       padding: 1.4rem 2.4rem;
       border-bottom: 1px solid var(--teal-light);
-      gap: 0;
     }
-
-    .step {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex: 1;
-    }
-
+    .step { display: flex; align-items: center; gap: 8px; flex: 1; }
     .step-dot {
       width: 28px; height: 28px;
       border-radius: 50%;
       background: var(--teal-light);
       color: var(--muted);
-      font-size: 12px;
-      font-weight: 600;
+      font-size: 12px; font-weight: 600;
       display: flex; align-items: center; justify-content: center;
-      flex-shrink: 0;
-      transition: all 0.3s;
+      flex-shrink: 0; transition: all 0.3s;
     }
-
-    .step.active .step-dot {
-      background: var(--teal);
-      color: white;
-    }
-    .step.done .step-dot {
-      background: var(--teal);
-      color: white;
-    }
-    .step.done .step-dot::after {
-      content: '✓';
-    }
+    .step.active .step-dot { background: var(--teal); color: white; }
+    .step.done .step-dot { background: var(--teal); color: white; content: '✓'; }
+    .step.done .step-dot::after { content: '✓'; }
     .step.done .step-num { display: none; }
-
-    .step-label {
-      font-size: 11.5px;
-      font-weight: 500;
-      color: var(--muted);
-    }
+    .step-label { font-size: 11.5px; font-weight: 500; color: var(--muted); }
     .step.active .step-label { color: var(--teal); }
+    .step-line { height: 1px; background: var(--border); flex: 1; margin: 0 8px; }
 
-    .step-line {
-      height: 1px;
-      background: var(--border);
-      flex: 1;
-      margin: 0 8px;
-    }
-
-    /* ── FORM ── */
-    .form-body {
-      padding: 2rem 2.4rem 2.4rem;
-    }
-
+    /* FORM */
+    .form-body { padding: 2rem 2.4rem 2.4rem; }
     .page { display: none; animation: fadeIn 0.3s ease; }
     .page.active { display: block; }
-
     @keyframes fadeIn {
       from { opacity: 0; transform: translateX(10px); }
       to   { opacity: 1; transform: translateX(0); }
     }
 
-    .field-group {
-      margin-bottom: 1.2rem;
-    }
-
+    .field-group { margin-bottom: 1.2rem; }
     label {
       display: block;
-      font-size: 13px;
-      font-weight: 600;
+      font-size: 13px; font-weight: 600;
       color: var(--dark);
       margin-bottom: 0.45rem;
-      letter-spacing: 0.01em;
     }
-
     label .req { color: var(--teal-mid); margin-left: 2px; }
 
     input, select, textarea {
@@ -209,30 +150,21 @@
       outline: none;
       -webkit-appearance: none;
     }
-
     input:focus, select:focus, textarea:focus {
       border-color: var(--teal);
       box-shadow: 0 0 0 3px rgba(10,124,110,0.10);
     }
-
-    input.error, select.error {
-      border-color: var(--error);
+    input.error, select.error { border-color: var(--error); }
+    input:disabled, select:disabled {
+      background: #f5f5f5;
+      color: var(--muted);
+      cursor: not-allowed;
     }
 
-    .error-msg {
-      font-size: 12px;
-      color: var(--error);
-      margin-top: 4px;
-      display: none;
-    }
+    .error-msg { font-size: 12px; color: var(--error); margin-top: 4px; display: none; }
     .error-msg.visible { display: block; }
 
-    .row-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 1rem;
-    }
-
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
     textarea { resize: none; height: 80px; }
 
     select {
@@ -243,7 +175,6 @@
       cursor: pointer;
     }
 
-    /* Phone prefix */
     .phone-wrap {
       display: flex;
       align-items: center;
@@ -257,66 +188,98 @@
       box-shadow: 0 0 0 3px rgba(10,124,110,0.10);
     }
     .phone-wrap.error { border-color: var(--error); }
-
     .phone-prefix {
       padding: 0.7rem 0.9rem;
       background: var(--teal-light);
       color: var(--teal);
-      font-size: 0.9rem;
-      font-weight: 600;
-      white-space: nowrap;
+      font-size: 0.9rem; font-weight: 600;
       border-right: 1.5px solid var(--border);
       flex-shrink: 0;
     }
+    .phone-wrap input { border: none; border-radius: 0; box-shadow: none; padding-left: 0.8rem; }
+    .phone-wrap input:focus { box-shadow: none; }
 
-    .phone-wrap input {
-      border: none;
-      border-radius: 0;
-      box-shadow: none;
-      padding-left: 0.8rem;
-    }
-    .phone-wrap input:focus { box-shadow: none; border-color: transparent; }
-
-    /* ── BUTTONS ── */
-    .btn-row {
-      display: flex;
-      gap: 0.8rem;
-      margin-top: 1.8rem;
+    /* SLOT GRID */
+    .slot-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 4px;
     }
 
-    .btn {
-      flex: 1;
-      padding: 0.8rem 1.2rem;
-      border-radius: 10px;
+    .slot-btn {
+      padding: 8px 4px;
+      border-radius: 8px;
+      border: 1.5px solid var(--border);
+      background: white;
       font-family: 'DM Sans', sans-serif;
-      font-size: 0.925rem;
-      font-weight: 600;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--dark);
       cursor: pointer;
-      border: none;
-      transition: all 0.2s;
+      transition: all 0.15s;
+      text-align: center;
     }
-
-    .btn-primary {
-      background: var(--teal);
-      color: white;
-    }
-    .btn-primary:hover { background: #085f54; transform: translateY(-1px); box-shadow: 0 6px 20px rgba(10,124,110,0.25); }
-    .btn-primary:active { transform: translateY(0); }
-
-    .btn-secondary {
+    .slot-btn:hover:not(:disabled) {
+      border-color: var(--teal);
       background: var(--teal-light);
       color: var(--teal);
-      border: 1.5px solid var(--border);
     }
-    .btn-secondary:hover { background: #d2eeea; }
-
-    .btn:disabled {
-      opacity: 0.6;
+    .slot-btn.selected {
+      background: var(--teal);
+      border-color: var(--teal);
+      color: white;
+    }
+    .slot-btn:disabled {
+      background: #f5f5f5;
+      border-color: #e0e0e0;
+      color: #bbb;
       cursor: not-allowed;
-      transform: none !important;
+      text-decoration: line-through;
+    }
+    .slot-btn.booked {
+      position: relative;
+    }
+    .slot-btn.booked::after {
+      content: 'Booked';
+      display: block;
+      font-size: 9px;
+      color: #bbb;
+      margin-top: 2px;
     }
 
-    /* ── INFO BOX ── */
+    /* CAPACITY BAR */
+    .capacity-bar-wrap {
+      margin-bottom: 1.2rem;
+      background: var(--teal-light);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.8rem 1rem;
+    }
+    .capacity-header {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--teal);
+      margin-bottom: 6px;
+    }
+    .capacity-track {
+      height: 6px;
+      background: rgba(10,124,110,0.15);
+      border-radius: 100px;
+      overflow: hidden;
+    }
+    .capacity-fill {
+      height: 100%;
+      background: var(--teal);
+      border-radius: 100px;
+      transition: width 0.4s ease;
+    }
+    .capacity-fill.warn { background: var(--warning); }
+    .capacity-fill.full { background: var(--error); }
+
+    /* INFO / WARNING BOXES */
     .info-box {
       background: var(--teal-light);
       border: 1px solid var(--border);
@@ -329,9 +292,69 @@
       gap: 8px;
       align-items: flex-start;
     }
-    .info-box span { flex-shrink: 0; font-size: 16px; margin-top: -1px; }
+    .info-box span { flex-shrink: 0; font-size: 16px; }
 
-    /* ── SUMMARY PAGE ── */
+    .warn-box {
+      background: #fef9f0;
+      border: 1px solid #f0d080;
+      border-radius: 10px;
+      padding: 0.9rem 1rem;
+      font-size: 13px;
+      color: #a06020;
+      margin-bottom: 1.2rem;
+      display: flex;
+      gap: 8px;
+      align-items: flex-start;
+    }
+
+    .error-box {
+      background: #fef0f0;
+      border: 1px solid #f0c0c0;
+      border-radius: 10px;
+      padding: 0.9rem 1rem;
+      font-size: 13px;
+      color: var(--error);
+      margin-bottom: 1.2rem;
+      display: flex;
+      gap: 8px;
+      align-items: flex-start;
+    }
+
+    /* LOADING */
+    .slot-loading {
+      text-align: center;
+      padding: 1.5rem;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .dots::after {
+      content: '';
+      animation: dots 1.2s steps(3, end) infinite;
+    }
+    @keyframes dots {
+      0%   { content: '.'; }
+      33%  { content: '..'; }
+      66%  { content: '...'; }
+    }
+
+    /* BUTTONS */
+    .btn-row { display: flex; gap: 0.8rem; margin-top: 1.8rem; }
+    .btn {
+      flex: 1;
+      padding: 0.8rem 1.2rem;
+      border-radius: 10px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.925rem; font-weight: 600;
+      cursor: pointer; border: none;
+      transition: all 0.2s;
+    }
+    .btn-primary { background: var(--teal); color: white; }
+    .btn-primary:hover { background: #085f54; transform: translateY(-1px); box-shadow: 0 6px 20px rgba(10,124,110,0.25); }
+    .btn-secondary { background: var(--teal-light); color: var(--teal); border: 1.5px solid var(--border); }
+    .btn-secondary:hover { background: #d2eeea; }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none !important; }
+
+    /* SUMMARY */
     .summary-row {
       display: flex;
       justify-content: space-between;
@@ -341,17 +364,16 @@
       font-size: 14px;
     }
     .summary-row:last-child { border-bottom: none; }
-    .summary-row .s-label { color: var(--muted); font-weight: 400; }
+    .summary-row .s-label { color: var(--muted); }
     .summary-row .s-value { color: var(--dark); font-weight: 600; }
 
-    /* ── SUCCESS STATE ── */
+    /* SUCCESS */
     .success-screen {
       display: none;
       text-align: center;
       padding: 3rem 2.4rem;
       animation: fadeIn 0.4s ease;
     }
-
     .success-icon {
       width: 72px; height: 72px;
       border-radius: 50%;
@@ -361,20 +383,12 @@
       font-size: 2rem;
       box-shadow: 0 8px 24px rgba(10,124,110,0.3);
     }
-
     .success-screen h2 {
       font-family: 'DM Serif Display', serif;
-      font-size: 1.6rem;
-      color: var(--dark);
+      font-size: 1.6rem; color: var(--dark);
       margin-bottom: 0.6rem;
     }
-
-    .success-screen p {
-      color: var(--muted);
-      font-size: 0.9rem;
-      line-height: 1.6;
-    }
-
+    .success-screen p { color: var(--muted); font-size: 0.9rem; line-height: 1.6; }
     .success-pill {
       display: inline-flex;
       align-items: center;
@@ -383,12 +397,10 @@
       color: var(--teal);
       border-radius: 100px;
       padding: 6px 16px;
-      font-size: 13px;
-      font-weight: 600;
+      font-size: 13px; font-weight: 600;
       margin-top: 1.4rem;
     }
 
-    /* ── LOADING SPINNER ── */
     .spinner {
       display: inline-block;
       width: 16px; height: 16px;
@@ -401,7 +413,6 @@
     }
     @keyframes spin { to { transform: rotate(360deg); } }
 
-    /* ── FOOTER ── */
     .form-footer {
       text-align: center;
       padding: 0 2.4rem 1.6rem;
@@ -413,7 +424,7 @@
       .header { padding: 1.8rem 1.6rem 1.5rem; }
       .form-body { padding: 1.6rem 1.6rem 2rem; }
       .steps { padding: 1.2rem 1.6rem; }
-      .row-2 { grid-template-columns: 1fr; }
+      .slot-grid { grid-template-columns: repeat(2, 1fr); }
     }
   </style>
 </head>
@@ -421,14 +432,12 @@
 
 <div class="card" id="mainCard">
 
-  <!-- HEADER -->
   <div class="header">
     <div class="clinic-badge">Online Booking</div>
-    <h1>Book Your Appointment</h1>
+    <h1 id="headerClinicName">Book Your Appointment</h1>
     <p>Fill in your details and we'll confirm your slot via WhatsApp</p>
   </div>
 
-  <!-- STEPS -->
   <div class="steps" id="stepsBar">
     <div class="step active" id="step1">
       <div class="step-dot"><span class="step-num">1</span></div>
@@ -437,7 +446,7 @@
     <div class="step-line"></div>
     <div class="step" id="step2">
       <div class="step-dot"><span class="step-num">2</span></div>
-      <div class="step-label">Appointment</div>
+      <div class="step-label">Pick a Slot</div>
     </div>
     <div class="step-line"></div>
     <div class="step" id="step3">
@@ -446,7 +455,6 @@
     </div>
   </div>
 
-  <!-- FORM BODY -->
   <div class="form-body">
 
     <!-- PAGE 1: PERSONAL INFO -->
@@ -468,53 +476,17 @@
           <div class="phone-prefix">🇵🇰 +92</div>
           <input type="tel" id="phone" placeholder="3001234567" maxlength="10" inputmode="numeric"/>
         </div>
-        <div class="error-msg" id="err-phone">Enter a valid 10-digit Pakistani number</div>
+        <div class="error-msg" id="err-phone">Enter a valid 10-digit number (starting with 3)</div>
       </div>
 
       <div class="field-group">
         <label>Gender</label>
         <select id="gender">
-          <option value="">— Select —</option>
+          <option value="">— Select (optional) —</option>
           <option>Male</option>
           <option>Female</option>
           <option>Prefer not to say</option>
         </select>
-      </div>
-
-      <div class="btn-row">
-        <button class="btn btn-primary" onclick="goTo(2)">Next → Appointment</button>
-      </div>
-    </div>
-
-    <!-- PAGE 2: APPOINTMENT DETAILS -->
-    <div class="page" id="page2">
-      <div class="row-2">
-        <div class="field-group">
-          <label>Appointment Date <span class="req">*</span></label>
-          <input type="date" id="apptDate"/>
-          <div class="error-msg" id="err-date">Please select a date</div>
-        </div>
-        <div class="field-group">
-          <label>Preferred Time <span class="req">*</span></label>
-          <select id="apptTime">
-            <option value="">— Select —</option>
-            <option value="09:00">9:00 AM</option>
-            <option value="09:30">9:30 AM</option>
-            <option value="10:00">10:00 AM</option>
-            <option value="10:30">10:30 AM</option>
-            <option value="11:00">11:00 AM</option>
-            <option value="11:30">11:30 AM</option>
-            <option value="12:00">12:00 PM</option>
-            <option value="14:00">2:00 PM</option>
-            <option value="14:30">2:30 PM</option>
-            <option value="15:00">3:00 PM</option>
-            <option value="15:30">3:30 PM</option>
-            <option value="16:00">4:00 PM</option>
-            <option value="16:30">4:30 PM</option>
-            <option value="17:00">5:00 PM</option>
-          </select>
-          <div class="error-msg" id="err-time">Please select a time slot</div>
-        </div>
       </div>
 
       <div class="field-group">
@@ -537,6 +509,35 @@
       </div>
 
       <div class="btn-row">
+        <button class="btn btn-primary" onclick="goTo(2)">Next → Pick a Slot</button>
+      </div>
+    </div>
+
+    <!-- PAGE 2: DATE + SLOT PICKER -->
+    <div class="page" id="page2">
+
+      <div class="field-group">
+        <label>Select a Date <span class="req">*</span></label>
+        <input type="date" id="apptDate" onchange="loadSlots()"/>
+        <div class="error-msg" id="err-date">Please select a date</div>
+      </div>
+
+      <!-- Capacity bar — shown after date selected -->
+      <div id="capacityBar" style="display:none"></div>
+
+      <!-- Slot picker area -->
+      <div class="field-group">
+        <label>Available Time Slots <span class="req">*</span></label>
+        <div id="slotArea">
+          <div style="color: var(--muted); font-size:13px; padding: 8px 0;">
+            ← Select a date to see available slots
+          </div>
+        </div>
+        <input type="hidden" id="apptTime"/>
+        <div class="error-msg" id="err-time">Please select a time slot</div>
+      </div>
+
+      <div class="btn-row">
         <button class="btn btn-secondary" onclick="goTo(1)">← Back</button>
         <button class="btn btn-primary" onclick="goTo(3)">Review Booking →</button>
       </div>
@@ -546,20 +547,18 @@
     <div class="page" id="page3">
       <div class="info-box">
         <span>✅</span>
-        <div>Please review your details before confirming. You'll get a WhatsApp confirmation right away.</div>
+        <div>Review your details before confirming. You'll get a WhatsApp confirmation right away.</div>
       </div>
-
       <div id="summaryBlock"></div>
-
       <div class="btn-row">
         <button class="btn btn-secondary" onclick="goTo(2)">← Edit</button>
         <button class="btn btn-primary" id="submitBtn" onclick="submitForm()">Confirm Booking</button>
       </div>
     </div>
 
-  </div><!-- end form-body -->
+  </div>
 
-  <!-- SUCCESS SCREEN -->
+  <!-- SUCCESS -->
   <div class="success-screen" id="successScreen">
     <div class="success-icon">✓</div>
     <h2>You're booked!</h2>
@@ -571,29 +570,38 @@
     🔒 Your information is secure and only used for your appointment
   </div>
 
-</div><!-- end card -->
+</div>
 
 <script>
   // ─────────────────────────────────────────────────────────────
-  //  ⚙️  CONFIGURATION — change these two values only
+  //  ⚙️  CONFIGURATION — only change these two lines
   // ─────────────────────────────────────────────────────────────
-  const CLINIC_NAME   = "Dental Clinic";           // ← your client's clinic name
-  const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx55UzVPCUDz-5JuaDEcKWxBtO0lrSjxJqwI9G9oVRHpbCpwmA9sC6HqUX_Vg_Ykvp-SA/exec"; // ← paste your Apps Script URL here
+  const CLINIC_NAME     = "Dental Clinic";              // ← clinic name
+  const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx55UzVPCUDz-5JuaDEcKWxBtO0lrSjxJqwI9G9oVRHpbCpwmA9sC6HqUX_Vg_Ykvp-SA/exec"; // ← paste Apps Script URL
   // ─────────────────────────────────────────────────────────────
 
-  let currentPage = 1;
+  let currentPage    = 1;
+  let selectedTime   = '';
+  let slotsData      = null;
 
-  // Set today as minimum selectable date
-  document.getElementById('apptDate').min = new Date().toISOString().split('T')[0];
+  // Set up
+  document.getElementById('headerClinicName').textContent = `Book at ${CLINIC_NAME}`;
+  document.title = `Book — ${CLINIC_NAME}`;
 
+  // Set today as min date, and limit to 30 days ahead
+  const today = new Date();
+  const maxDate = new Date();
+  maxDate.setDate(today.getDate() + 30);
+  document.getElementById('apptDate').min = today.toISOString().split('T')[0];
+  document.getElementById('apptDate').max = maxDate.toISOString().split('T')[0];
+
+  // ── NAVIGATION ──────────────────────────────────────────────
   function goTo(page) {
     if (page > currentPage && !validatePage(currentPage)) return;
-
     document.getElementById(`page${currentPage}`).classList.remove('active');
     currentPage = page;
     document.getElementById(`page${currentPage}`).classList.add('active');
     updateSteps(page);
-
     if (page === 3) buildSummary();
   }
 
@@ -601,36 +609,29 @@
     for (let i = 1; i <= 3; i++) {
       const el = document.getElementById(`step${i}`);
       el.classList.remove('active', 'done');
-      if (i < page) el.classList.add('done');
+      if (i < page)  el.classList.add('done');
       if (i === page) el.classList.add('active');
     }
   }
 
+  // ── VALIDATION ───────────────────────────────────────────────
   function validatePage(page) {
     let valid = true;
 
     if (page === 1) {
-      const name  = document.getElementById('patientName').value.trim();
+      const name = document.getElementById('patientName').value.trim();
       const phone = document.getElementById('phone').value.trim();
-      const errN  = document.getElementById('err-name');
-      const errP  = document.getElementById('err-phone');
-      const wrap  = document.getElementById('phoneWrap');
-
-      errN.classList.remove('visible');
-      errP.classList.remove('visible');
-      wrap.classList.remove('error');
+      document.getElementById('err-name').classList.remove('visible');
+      document.getElementById('err-phone').classList.remove('visible');
+      document.getElementById('phoneWrap').classList.remove('error');
 
       if (!name) {
-        errN.classList.add('visible');
-        document.getElementById('patientName').classList.add('error');
+        document.getElementById('err-name').classList.add('visible');
         valid = false;
-      } else {
-        document.getElementById('patientName').classList.remove('error');
       }
-
       if (!/^3[0-9]{9}$/.test(phone)) {
-        errP.classList.add('visible');
-        wrap.classList.add('error');
+        document.getElementById('err-phone').classList.add('visible');
+        document.getElementById('phoneWrap').classList.add('error');
         valid = false;
       }
     }
@@ -638,7 +639,6 @@
     if (page === 2) {
       const date = document.getElementById('apptDate').value;
       const time = document.getElementById('apptTime').value;
-
       document.getElementById('err-date').classList.remove('visible');
       document.getElementById('err-time').classList.remove('visible');
 
@@ -655,6 +655,116 @@
     return valid;
   }
 
+  // ── SLOT LOADING ─────────────────────────────────────────────
+  async function loadSlots() {
+    const dateInput = document.getElementById('apptDate').value;
+    if (!dateInput) return;
+
+    // Convert YYYY-MM-DD to DD/MM/YYYY for Apps Script
+    const [y, m, d] = dateInput.split('-');
+    const formattedDate = `${d}/${m}/${y}`;
+
+    // Reset selection
+    selectedTime = '';
+    document.getElementById('apptTime').value = '';
+    document.getElementById('capacityBar').style.display = 'none';
+
+    // Show loading
+    document.getElementById('slotArea').innerHTML = `
+      <div class="slot-loading">Checking available slots<span class="dots"></span></div>
+    `;
+
+    try {
+      const res = await fetch(`${APPS_SCRIPT_URL}?date=${formattedDate}`);
+      const data = await res.json();
+      slotsData = data;
+      renderSlots(data, formattedDate);
+    } catch (err) {
+      document.getElementById('slotArea').innerHTML = `
+        <div class="error-box">
+          <span>⚠️</span>
+          <div>Could not load slots. Please check your connection and try again.</div>
+        </div>
+      `;
+    }
+  }
+
+  function renderSlots(data, dateStr) {
+    const capacityEl = document.getElementById('capacityBar');
+
+    // Clinic closed on this day
+    if (!data.available && data.reason && data.slots.length === 0 && data.totalBooked === undefined) {
+      capacityEl.style.display = 'none';
+      document.getElementById('slotArea').innerHTML = `
+        <div class="warn-box">
+          <span>🚫</span>
+          <div>${data.reason}</div>
+        </div>
+      `;
+      return;
+    }
+
+    // Show capacity bar
+    const booked  = data.totalBooked || 0;
+    const max     = data.maxPerDay || 30;
+    const pct     = Math.round((booked / max) * 100);
+    const fillClass = pct >= 100 ? 'full' : pct >= 75 ? 'warn' : '';
+    const remaining = max - booked;
+
+    capacityEl.style.display = 'block';
+    capacityEl.innerHTML = `
+      <div class="capacity-bar-wrap">
+        <div class="capacity-header">
+          <span>📊 Daily Capacity</span>
+          <span>${booked}/${max} booked · <strong>${remaining} slots left</strong></span>
+        </div>
+        <div class="capacity-track">
+          <div class="capacity-fill ${fillClass}" style="width:${Math.min(pct,100)}%"></div>
+        </div>
+      </div>
+    `;
+
+    // Fully booked
+    if (!data.available) {
+      document.getElementById('slotArea').innerHTML = `
+        <div class="error-box">
+          <span>🔴</span>
+          <div>${data.reason || 'This day is fully booked. Please choose another date.'}</div>
+        </div>
+      `;
+      return;
+    }
+
+    // Render slot grid
+    if (!data.slots || data.slots.length === 0) {
+      document.getElementById('slotArea').innerHTML = `
+        <div class="warn-box"><span>⚠️</span><div>No slots available for this date.</div></div>
+      `;
+      return;
+    }
+
+    const gridHTML = data.slots.map(slot => {
+      if (slot.available) {
+        return `<button class="slot-btn" onclick="selectSlot('${slot.time}', this)">${slot.label}</button>`;
+      } else {
+        return `<button class="slot-btn booked" disabled>${slot.label}</button>`;
+      }
+    }).join('');
+
+    document.getElementById('slotArea').innerHTML = `<div class="slot-grid">${gridHTML}</div>`;
+  }
+
+  function selectSlot(time, btn) {
+    // Deselect all
+    document.querySelectorAll('.slot-btn').forEach(b => b.classList.remove('selected'));
+    // Select this one
+    btn.classList.add('selected');
+    selectedTime = time;
+    document.getElementById('apptTime').value = time;
+    document.getElementById('err-time').classList.remove('visible');
+  }
+
+  // ── SUMMARY ──────────────────────────────────────────────────
   function formatDate(dateStr) {
     if (!dateStr) return '';
     const [y, m, d] = dateStr.split('-');
@@ -665,7 +775,7 @@
     if (!t) return '';
     const [h, m] = t.split(':');
     const hr = parseInt(h);
-    return `${hr > 12 ? hr - 12 : hr}:${m} ${hr >= 12 ? 'PM' : 'AM'}`;
+    return `${hr > 12 ? hr - 12 : hr === 0 ? 12 : hr}:${m} ${hr >= 12 ? 'PM' : 'AM'}`;
   }
 
   function buildSummary() {
@@ -673,10 +783,11 @@
       ['Patient Name', document.getElementById('patientName').value.trim()],
       ['WhatsApp',     '+92' + document.getElementById('phone').value.trim()],
       ['Date',         formatDate(document.getElementById('apptDate').value)],
-      ['Time',         formatTime(document.getElementById('apptTime').value)],
+      ['Time',         formatTime(selectedTime)],
       ['Reason',       document.getElementById('reason').value || 'Not specified'],
-      ['Notes',        document.getElementById('notes').value.trim() || '—'],
     ];
+    const notes = document.getElementById('notes').value.trim();
+    if (notes) rows.push(['Notes', notes]);
 
     document.getElementById('summaryBlock').innerHTML = rows.map(([label, val]) => `
       <div class="summary-row">
@@ -686,50 +797,55 @@
     `).join('');
   }
 
+  // ── SUBMIT ───────────────────────────────────────────────────
   async function submitForm() {
     const btn = document.getElementById('submitBtn');
     btn.disabled = true;
-    btn.innerHTML = '<span class="spinner"></span> Submitting...';
+    btn.innerHTML = '<span class="spinner"></span> Confirming...';
+
+    const dateInput = document.getElementById('apptDate').value;
+    const [y, m, d] = dateInput.split('-');
+    const formattedDate = `${d}/${m}/${y}`;
 
     const payload = {
-      "Patient Name":       document.getElementById('patientName').value.trim(),
-      "Phone Number":       '0' + document.getElementById('phone').value.trim(),
-      "Clinic Name":        CLINIC_NAME,
-      "Appointment Date":   formatDate(document.getElementById('apptDate').value),
-      "Appointment Time":   document.getElementById('apptTime').value,
-      "Reason":             document.getElementById('reason').value,
-      "Notes":              document.getElementById('notes').value.trim(),
-      "Status":             "",
-      "Gender":             document.getElementById('gender').value
+      "Patient Name":      document.getElementById('patientName').value.trim(),
+      "Phone Number":      '0' + document.getElementById('phone').value.trim(),
+      "Clinic Name":       CLINIC_NAME,
+      "Appointment Date":  formattedDate,
+      "Appointment Time":  selectedTime,
+      "Reason":            document.getElementById('reason').value,
+      "Notes":             document.getElementById('notes').value.trim(),
+      "Gender":            document.getElementById('gender').value,
+      "Status":            ""
     };
 
     try {
-      // Send to Google Apps Script
-      await fetch(APPS_SCRIPT_URL, {
-        method: 'POST',
-        mode:   'no-cors', // required for Apps Script
+      const res = await fetch(APPS_SCRIPT_URL, {
+        method:  'POST',
+        mode:    'no-cors',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload)
+        body:    JSON.stringify(payload)
       });
 
-      // Show success (no-cors means we can't read response, but it works)
-      showSuccess(payload);
+      showSuccess();
 
     } catch (err) {
       btn.disabled = false;
       btn.innerHTML = 'Confirm Booking';
       alert('Something went wrong. Please try again or call us directly.');
-      console.error(err);
     }
   }
 
-  function showSuccess(data) {
-    document.getElementById('mainCard').querySelector('.form-body').style.display = 'none';
+  function showSuccess() {
+    document.querySelector('.form-body').style.display = 'none';
     document.getElementById('stepsBar').style.display = 'none';
     document.getElementById('formFooter').style.display = 'none';
     document.getElementById('successScreen').style.display = 'block';
+
+    const dateInput = document.getElementById('apptDate').value;
+    const [y, m, d] = dateInput.split('-');
     document.getElementById('successSummary').textContent =
-      `${formatDate(document.getElementById('apptDate').value)} at ${formatTime(document.getElementById('apptTime').value)}`;
+      `${d}/${m}/${y} at ${formatTime(selectedTime)}`;
   }
 </script>
 </body>
